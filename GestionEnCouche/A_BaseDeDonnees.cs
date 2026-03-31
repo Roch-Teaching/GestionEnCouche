@@ -10,7 +10,6 @@ namespace GestionEnCouche
 {
     public class A_BaseDeDonnee
     {
-        protected SqlCommand _Commande;
         protected string _chaineConnexion;
 
         public A_BaseDeDonnee(string chConn)

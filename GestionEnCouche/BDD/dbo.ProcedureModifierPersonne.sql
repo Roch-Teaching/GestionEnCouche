@@ -1,20 +1,13 @@
-﻿CREATE PROCEDURE [dbo].[ModifierPersonne]
+﻿CREATE PROCEDURE ModifierPersonne
 	@ID int,
-	@NOM VARCHAR(50),
-	@PRENOM VARCHAR(50)
-
+	@NOM varchar(30),
+	@PRENOM varchar(30),
+	@DATENAISSANCE datetime
 AS
-BEGIN
-    -- Vérifie si le nom est fourni
-    IF (@ID IS NULL OR @NOM IS NULL OR @PRENOM IS NULL)
-    BEGIN
-        RAISERROR('Identifiant, Nom et prénom requis', 16, 1);
-        RETURN;
-    END
-
-    -- Insertion de la nouvelle personne dans la table
-    UPDATE Personne SET NOM=@NOM,PRENOM=@PRENOM WHERE ID=@ID
-
-
-    RETURN 0;
-END;
+	IF (@ID is NULL or @ID = 0)
+		RAISERROR ('Identifiant requis',16,1)
+	ELSE
+		UPDATE Personne
+		SET NOM=@NOM,PRENOM=@PRENOM,DATENAISSANCE=@DATENAISSANCE 
+		WHERE ID=@ID
+RETURN 0

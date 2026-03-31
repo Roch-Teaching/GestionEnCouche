@@ -4,7 +4,7 @@ AS
 BEGIN
 
     -- Lecture des personnes dans la table
-    SELECT ID,NOM,PRENOM FROM Personne
+    SELECT ID,NOM,PRENOM,DATENAISSANCE FROM Personne
 
 
     RETURN 0;

@@ -2,6 +2,7 @@
 	
 	@NOM VARCHAR(50),
 	@PRENOM VARCHAR(50),
+	@DATENAISSANCE DATETIME,
 
 	@ID INT OUTPUT
 
@@ -16,8 +17,8 @@ BEGIN
     END
 
     -- Insertion de la nouvelle personne dans la table
-    INSERT INTO Personne (NOM, PRENOM)
-    VALUES (@NOM, @PRENOM);
+    INSERT INTO Personne (NOM, PRENOM,DATENAISSANCE)
+    VALUES (@NOM, @PRENOM,@DATENAISSANCE);
     SET @ID = SCOPE_IDENTITY();
 
     RETURN 0;

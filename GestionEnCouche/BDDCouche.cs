@@ -183,9 +183,11 @@ namespace GestionEnCouche
             {
                 dtPersonnne.Rows.Add(person.ID, person.prenom + " " + person.nom);
             }
-            //Lier les données de la DataTable avec l'affichage
+            //Lier les données de la DataTable avec une binding source
             bsPersonne = new BindingSource();
             bsPersonne.DataSource = dtPersonnne;
+
+            //Lier le DataGridView créé dans l'interface à la binding source
             dgvPersonne.DataSource = bsPersonne;
 
 
